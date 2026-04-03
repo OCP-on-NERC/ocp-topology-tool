@@ -1,0 +1,54 @@
+{
+  "services": [
+    {
+      "id": "aws",
+      "name": "AWS",
+      "x": 970,
+      "y": -190,
+      "width": 180,
+      "height": 150,
+      "header_fill": "#FFB570",
+      "header_stroke": "#d79b00",
+      "body_fill": "#FFE6CC",
+      "app_lane_fill": "#ffe6cc",
+      "app_lane_stroke": "#d79b00",
+      "items": [
+        "Route53 DNS"
+      ]
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "x": 1310,
+      "y": -190,
+      "width": 180,
+      "height": 150,
+      "header_fill": "#808080",
+      "header_stroke": "#000000",
+      "body_fill": "#E6E6E6",
+      "app_lane_fill": "#CCCCCC",
+      "app_lane_stroke": "#000000",
+      "items": [
+        "Auth",
+        "Code Repository"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "source_ref": "service:aws:item:Route53 DNS",
+      "target_ref": "gateway:nerc-ocp-infra",
+      "target_cluster": "nerc-ocp-infra"
+    },
+    {
+      "source_ref": "service:github:item:Auth",
+      "target_ref": "cluster:Shared Baseline:component:nerc-oauth-github",
+      "target_cluster": "Shared Baseline"
+    },
+    {
+      "source_ref": "service:github:item:Code Repository",
+      "target_ref": "component:openshift-gitops",
+      "target_cluster": "hypershift2"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: ocp-topology-tool
+Version: 0.1.0
+Summary: Cross-repository OpenShift topology analysis tool
+Requires-Python: >=3.11

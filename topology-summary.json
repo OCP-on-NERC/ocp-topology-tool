@@ -1,0 +1,959 @@
+{
+  "shared_baseline_apps": [
+    "cluster-scope"
+  ],
+  "shared_baseline_components": [
+    "certificates",
+    "externalsecrets",
+    "feature/odf",
+    "nerc-oauth-github"
+  ],
+  "clusters": [
+    {
+      "cluster": "hypershift1",
+      "shared_apps": [
+        "cluster-scope"
+      ],
+      "cluster_specific_apps": [
+        "ipmi-exporter"
+      ],
+      "source_paths": {
+        "cluster-scope": "cluster-scope/overlays/hypershift1"
+      },
+      "baseline_components": [
+        "certificates",
+        "externalsecrets",
+        "feature/odf",
+        "nerc-oauth-github"
+      ],
+      "cluster_scope_components": [],
+      "app_families": {
+        "ipmi-exporter": "custom"
+      },
+      "cluster_scope_component_families": {},
+      "rbac_groups": []
+    },
+    {
+      "cluster": "hypershift2",
+      "shared_apps": [
+        "cluster-scope"
+      ],
+      "cluster_specific_apps": [
+        "ipmi-exporter"
+      ],
+      "source_paths": {
+        "cluster-scope": "cluster-scope/overlays/hypershift2"
+      },
+      "baseline_components": [
+        "certificates",
+        "externalsecrets",
+        "feature/odf",
+        "nerc-oauth-github"
+      ],
+      "cluster_scope_components": [
+        "acm-cim",
+        "acm-observability",
+        "ansible-automation-platform-operator",
+        "clusterrolebindings",
+        "console",
+        "external-secrets-clustersecretstore",
+        "lvmcluster",
+        "machineconfigs",
+        "metallb",
+        "metallb-config",
+        "nerc-certificate-clusterissuers",
+        "nodenetworkconfigurationpolicies",
+        "openshift-gitops",
+        "virt"
+      ],
+      "app_families": {
+        "ipmi-exporter": "custom"
+      },
+      "cluster_scope_component_families": {
+        "acm-cim": "custom",
+        "acm-observability": "custom",
+        "ansible-automation-platform-operator": "redhat",
+        "clusterrolebindings": "custom",
+        "console": "custom",
+        "external-secrets-clustersecretstore": "custom",
+        "lvmcluster": "custom",
+        "machineconfigs": "custom",
+        "metallb": "redhat",
+        "metallb-config": "custom",
+        "nerc-certificate-clusterissuers": "custom",
+        "nodenetworkconfigurationpolicies": "custom",
+        "openshift-gitops": "redhat",
+        "virt": "redhat"
+      },
+      "rbac_groups": [
+        [
+          "nerc-ops",
+          "nerc-ops"
+        ],
+        [
+          "nerc-ops",
+          "cluster-admin"
+        ]
+      ]
+    },
+    {
+      "cluster": "nerc-ocp-edu",
+      "shared_apps": [
+        "cluster-scope"
+      ],
+      "cluster_specific_apps": [
+        "acct-mgt",
+        "assign-class-label",
+        "autopilot",
+        "ccb-operator-crds",
+        "ceph-exporter",
+        "fake-metrics-server",
+        "gatekeeper",
+        "gatekeeper-policy",
+        "ipmi-exporter",
+        "logging",
+        "nerc-images",
+        "nfd-operator",
+        "nvidia-gpu-operator",
+        "openshift-custom-metrics-autoscaler-controller",
+        "serverless"
+      ],
+      "source_paths": {
+        "cluster-scope": "cluster-scope/overlays/nerc-ocp-edu",
+        "openshift-custom-metrics-autoscaler-controller": "openshift-custom-metrics-autoscaler-controller/overlays/nerc-ocp-edu",
+        "acct-mgt": "acct-mgt/overlays/nerc-ocp-edu",
+        "ope-autograder": "ope-autograder/overlays/nerc-ocp-edu",
+        "gatekeeper-policy": "policy/overlays/nerc-ocp-edu",
+        "disable-aslr": "disable-aslr/overlays/nerc-ocp-edu",
+        "assign-class-label": "webhooks/assign-class-label",
+        "fake-metrics-server": "fake-metrics-server/overlays/nerc-ocp-edu",
+        "k8s-seccomp-profile-installer": "k8s-seccomp-profile-installer/overlays/nerc-ocp-edu",
+        "serverless": "serverless/overlays/nerc-ocp-edu"
+      },
+      "baseline_components": [
+        "certificates",
+        "externalsecrets",
+        "feature/odf",
+        "nerc-oauth-github"
+      ],
+      "cluster_scope_components": [
+        "acct-mgt",
+        "amq-broker-rhel8-operator",
+        "amq-streams-operator",
+        "ansible-automation-platform-operator",
+        "argocd-skip-dryrun",
+        "authorino-operator",
+        "autopilot",
+        "clusterissuer-http01",
+        "consolelinks",
+        "crunchy-postgres-operator",
+        "feature/custom-routes",
+        "issuers",
+        "koku-metrics-operator",
+        "machineconfigs",
+        "moc-metrics-collector",
+        "mongodb-operator",
+        "nagios-monitoring",
+        "nerc-oauth-keycloak",
+        "node-feature-discovery",
+        "nodenetworkconfigurationpolicies",
+        "nvidia-gpu-operator",
+        "openshift-custom-metrics-autoscaler-operator",
+        "openshift-opentelemetry-operator",
+        "openshift-pipelines-operator",
+        "openshift-serverless-operator",
+        "patch-operator",
+        "resourcequotas/ope-course-quota",
+        "rhoai",
+        "rhods-operator",
+        "secretstores",
+        "servicemesh-operator",
+        "solr-helm-repo",
+        "strimzi-kafka-operator"
+      ],
+      "app_families": {
+        "acct-mgt": "custom",
+        "assign-class-label": "custom",
+        "autopilot": "custom",
+        "ccb-operator-crds": "custom",
+        "ceph-exporter": "custom",
+        "fake-metrics-server": "custom",
+        "gatekeeper": "custom",
+        "gatekeeper-policy": "custom",
+        "ipmi-exporter": "custom",
+        "logging": "redhat",
+        "nerc-images": "custom",
+        "nfd-operator": "custom",
+        "nvidia-gpu-operator": "custom",
+        "openshift-custom-metrics-autoscaler-controller": "custom",
+        "serverless": "custom"
+      },
+      "cluster_scope_component_families": {
+        "acct-mgt": "custom",
+        "amq-broker-rhel8-operator": "redhat",
+        "amq-streams-operator": "redhat",
+        "ansible-automation-platform-operator": "redhat",
+        "argocd-skip-dryrun": "custom",
+        "authorino-operator": "redhat",
+        "autopilot": "custom",
+        "clusterissuer-http01": "custom",
+        "consolelinks": "custom",
+        "crunchy-postgres-operator": "custom",
+        "feature/custom-routes": "custom",
+        "issuers": "custom",
+        "koku-metrics-operator": "community",
+        "machineconfigs": "custom",
+        "moc-metrics-collector": "custom",
+        "mongodb-operator": "community",
+        "nagios-monitoring": "custom",
+        "nerc-oauth-keycloak": "custom",
+        "node-feature-discovery": "redhat",
+        "nodenetworkconfigurationpolicies": "custom",
+        "nvidia-gpu-operator": "custom",
+        "openshift-custom-metrics-autoscaler-operator": "redhat",
+        "openshift-opentelemetry-operator": "redhat",
+        "openshift-pipelines-operator": "redhat",
+        "openshift-serverless-operator": "redhat",
+        "patch-operator": "community",
+        "resourcequotas/ope-course-quota": "custom",
+        "rhoai": "custom",
+        "rhods-operator": "redhat",
+        "secretstores": "custom",
+        "servicemesh-operator": "redhat",
+        "solr-helm-repo": "custom",
+        "strimzi-kafka-operator": "community"
+      },
+      "rbac_groups": [
+        [
+          "nerc-ops",
+          "nerc-ops"
+        ]
+      ]
+    },
+    {
+      "cluster": "nerc-ocp-infra",
+      "shared_apps": [
+        "cluster-scope"
+      ],
+      "cluster_specific_apps": [
+        "acm",
+        "acm-observability",
+        "ceph-exporter",
+        "dex",
+        "grafana",
+        "hostpath-provisioner",
+        "logging",
+        "openshift-gitops",
+        "vault-backup-job",
+        "vault-config",
+        "vault-instance",
+        "vault-operator"
+      ],
+      "source_paths": {
+        "cluster-scope": "cluster-scope/overlays/nerc-ocp-infra",
+        "dex": "dex/overlays/nerc-ocp-infra",
+        "vault-operator": "vault/operator/overlays/nerc-ocp-infra",
+        "vault-config": "vault/config/overlays/nerc-ocp-infra",
+        "vault-backup-job": "vault/backup-job/overlays/nerc-ocp-infra",
+        "vault-instance": "vault/instance/overlays/nerc-ocp-infra",
+        "grafana": "grafana/overlays/nerc-ocp-infra",
+        "acm": "acm/overlays/nerc-ocp-infra",
+        "openshift-gitops": "openshift-gitops/overlays/nerc-ocp-infra",
+        "hostpath-provisioner": "hostpath-provisioner/overlays/nerc-ocp-infra"
+      },
+      "baseline_components": [
+        "certificates",
+        "externalsecrets",
+        "feature/odf",
+        "nerc-oauth-github"
+      ],
+      "cluster_scope_components": [
+        "acm",
+        "acm-observability",
+        "external-secrets-clustersecretstore",
+        "feature/custom-routes",
+        "grafana",
+        "grafana-dashboards",
+        "hostpath-provisioner",
+        "issuers",
+        "machineconfigs/configure-bond0",
+        "machineconfigs/disable-net-ifnames.yaml",
+        "machineconfigs/refresh-storage-interface.yaml",
+        "machineconfigs/udev-rules",
+        "multicluster-engine-operator",
+        "nagios-monitoring",
+        "nerc-logs-metrics-open-cluster-management-cluster-manager-admin.yaml",
+        "nodenetworkconfigurationpolicies/vlan-2177-nese.yaml",
+        "openshift-gitops",
+        "patch-operator",
+        "persistentvolumeclaims",
+        "redhatcop.redhat.io/odf-node-patcher.yaml"
+      ],
+      "app_families": {
+        "acm": "redhat",
+        "acm-observability": "custom",
+        "ceph-exporter": "custom",
+        "dex": "custom",
+        "grafana": "community",
+        "hostpath-provisioner": "custom",
+        "logging": "redhat",
+        "openshift-gitops": "redhat",
+        "vault-backup-job": "custom",
+        "vault-config": "custom",
+        "vault-instance": "custom",
+        "vault-operator": "custom"
+      },
+      "cluster_scope_component_families": {
+        "acm": "redhat",
+        "acm-observability": "custom",
+        "external-secrets-clustersecretstore": "custom",
+        "feature/custom-routes": "custom",
+        "grafana": "community",
+        "grafana-dashboards": "custom",
+        "hostpath-provisioner": "custom",
+        "issuers": "custom",
+        "machineconfigs/configure-bond0": "custom",
+        "machineconfigs/disable-net-ifnames.yaml": "custom",
+        "machineconfigs/refresh-storage-interface.yaml": "custom",
+        "machineconfigs/udev-rules": "custom",
+        "multicluster-engine-operator": "redhat",
+        "nagios-monitoring": "custom",
+        "nerc-logs-metrics-open-cluster-management-cluster-manager-admin.yaml": "custom",
+        "nodenetworkconfigurationpolicies/vlan-2177-nese.yaml": "custom",
+        "openshift-gitops": "redhat",
+        "patch-operator": "community",
+        "persistentvolumeclaims": "custom",
+        "redhatcop.redhat.io/odf-node-patcher.yaml": "custom"
+      },
+      "rbac_groups": [
+        [
+          "nerc-ops",
+          "nerc-ops"
+        ]
+      ]
+    },
+    {
+      "cluster": "nerc-ocp-obs",
+      "shared_apps": [
+        "cluster-scope"
+      ],
+      "cluster_specific_apps": [
+        "ai-telemetry",
+        "autopilot",
+        "dex",
+        "fake-metrics-server",
+        "grafana",
+        "ipmi-exporter",
+        "keycloak",
+        "logging",
+        "loki",
+        "minio",
+        "opentelemetry",
+        "prom-keycloak-proxy",
+        "snmp-exporter"
+      ],
+      "source_paths": {
+        "cluster-scope": "cluster-scope/overlays/nerc-ocp-obs",
+        "dex": "dex/overlays/nerc-ocp-obs",
+        "loki": "loki/overlays/nerc-ocp-obs",
+        "keycloak": "keycloak/overlays/nerc-ocp-obs",
+        "grafana": "grafana/overlays/nerc-ocp-obs",
+        "prom-keycloak-proxy": "prom-keycloak-proxy/overlays/nerc-ocp-obs",
+        "ai-telemetry": "ai-telemetry/overlays/nerc-ocp-obs",
+        "fake-metrics-server": "fake-metrics-server/overlays/nerc-ocp-obs",
+        "minio": "minio/overlays/nerc-ocp-obs"
+      },
+      "baseline_components": [
+        "certificates",
+        "externalsecrets",
+        "feature/odf",
+        "nerc-oauth-github"
+      ],
+      "cluster_scope_components": [
+        "argocd-skip-dryrun",
+        "cluster-observability-operator",
+        "clusterissuer-http01",
+        "crunchy-postgres-operator",
+        "external-secrets-clustersecretstore",
+        "grafana",
+        "keycloak",
+        "logs-storage",
+        "logsarchive-storage",
+        "machineconfigs",
+        "minio",
+        "nerc-certificate-clusterissuers",
+        "node-feature-discovery",
+        "nodenetworkconfigurationpolicies",
+        "opentelemetry",
+        "postgres",
+        "prom-keycloak-proxy",
+        "snmp-exporter",
+        "solr",
+        "solr-helm-repo",
+        "zookeeper"
+      ],
+      "app_families": {
+        "ai-telemetry": "custom",
+        "autopilot": "custom",
+        "dex": "custom",
+        "fake-metrics-server": "custom",
+        "grafana": "community",
+        "ipmi-exporter": "custom",
+        "keycloak": "redhat",
+        "logging": "redhat",
+        "loki": "custom",
+        "minio": "custom",
+        "opentelemetry": "custom",
+        "prom-keycloak-proxy": "custom",
+        "snmp-exporter": "custom"
+      },
+      "cluster_scope_component_families": {
+        "argocd-skip-dryrun": "custom",
+        "cluster-observability-operator": "redhat",
+        "clusterissuer-http01": "custom",
+        "crunchy-postgres-operator": "custom",
+        "external-secrets-clustersecretstore": "custom",
+        "grafana": "community",
+        "keycloak": "redhat",
+        "logs-storage": "custom",
+        "logsarchive-storage": "custom",
+        "machineconfigs": "custom",
+        "minio": "custom",
+        "nerc-certificate-clusterissuers": "custom",
+        "node-feature-discovery": "redhat",
+        "nodenetworkconfigurationpolicies": "custom",
+        "opentelemetry": "custom",
+        "postgres": "custom",
+        "prom-keycloak-proxy": "custom",
+        "snmp-exporter": "custom",
+        "solr": "custom",
+        "solr-helm-repo": "custom",
+        "zookeeper": "custom"
+      },
+      "rbac_groups": [
+        [
+          "nerc-ops",
+          "nerc-ops"
+        ],
+        [
+          "nerc-obs-admins",
+          "nerc-ops"
+        ]
+      ]
+    },
+    {
+      "cluster": "nerc-ocp-prod",
+      "shared_apps": [
+        "cluster-scope"
+      ],
+      "cluster_specific_apps": [
+        "acct-mgt",
+        "assign-class-label",
+        "autopilot",
+        "ccb-operator-crds",
+        "ceph-exporter",
+        "csi-driver-nfs",
+        "curator",
+        "fake-metrics-server",
+        "gatekeeper",
+        "gatekeeper-policy",
+        "ipmi-exporter",
+        "koku-metrics-operator",
+        "logging",
+        "nerc-images",
+        "nfd-operator",
+        "nfs",
+        "nvidia-gpu-operator",
+        "openshift-custom-metrics-autoscaler-controller",
+        "serverless",
+        "smart-village-faeeb6c",
+        "software-application-innovation-lab-sail-projects-fcd6dfa",
+        "xdmod-reader"
+      ],
+      "source_paths": {
+        "cluster-scope": "cluster-scope/overlays/nerc-ocp-prod",
+        "griot-and-grits-apps": "{{path}}",
+        "xdmod-reader": "xdmod-reader/overlays/nerc-ocp-prod",
+        "openshift-custom-metrics-autoscaler-controller": "openshift-custom-metrics-autoscaler-controller/overlays/nerc-ocp-prod",
+        "acct-mgt": "acct-mgt/overlays/nerc-ocp-prod",
+        "ope-autograder": "ope-autograder/overlays/nerc-ocp-prod",
+        "curator": "curator/overlays/nerc-ocp-prod",
+        "gatekeeper-policy": "policy/overlays/nerc-ocp-prod",
+        "disable-aslr": "disable-aslr/overlays/nerc-ocp-prod",
+        "pecan": "pecan/overlays/nerc-ocp-prod",
+        "assign-class-label": "webhooks/assign-class-label-prod",
+        "fake-metrics-server": "fake-metrics-server/overlays/nerc-ocp-prod",
+        "k8s-seccomp-profile-installer": "k8s-seccomp-profile-installer/overlays/nerc-ocp-prod",
+        "serverless": "serverless/overlays/nerc-ocp-prod",
+        "smart-village": "smart-village/overlays/nerc-ocp-prod",
+        "koku-metrics-operator": "koku-metrics-operator/overlays/nerc-ocp-prod"
+      },
+      "baseline_components": [
+        "certificates",
+        "externalsecrets",
+        "feature/odf",
+        "nerc-oauth-github"
+      ],
+      "cluster_scope_components": [
+        "acct-mgt",
+        "allow-list-crds",
+        "amq-broker-rhel8-operator",
+        "amq-streams-operator",
+        "ansible-automation-platform-operator",
+        "argocd-skip-dryrun",
+        "authorino-operator",
+        "autopilot",
+        "clusterissuer-http01",
+        "consolelinks",
+        "crunchy-postgres-operator",
+        "curator",
+        "elasticsearch-eck-operator",
+        "feature/custom-routes",
+        "groups",
+        "issuers",
+        "koku-metrics-operator",
+        "machineconfigs/configure-bond0",
+        "machineconfigs/disable-net-ifnames",
+        "machineconfigs/udev-rules",
+        "moc-metrics-collector",
+        "mongodb-operator",
+        "nagios-monitoring",
+        "nerc-oauth-keycloak",
+        "node-feature-discovery",
+        "nodenetworkconfigurationpolicies",
+        "nvidia-gpu-operator",
+        "object-storage",
+        "openshift-custom-metrics-autoscaler-operator",
+        "openshift-opentelemetry-operator",
+        "openshift-pipelines-operator",
+        "openshift-serverless-operator",
+        "patch-operator",
+        "resourcequotas/ope-course-quota",
+        "rhoai",
+        "rhods-operator",
+        "rolebindings",
+        "secretstores",
+        "servicemesh-operator",
+        "solr-helm-repo",
+        "strimzi-kafka-operator"
+      ],
+      "app_families": {
+        "acct-mgt": "custom",
+        "assign-class-label": "custom",
+        "autopilot": "custom",
+        "ccb-operator-crds": "custom",
+        "ceph-exporter": "custom",
+        "csi-driver-nfs": "custom",
+        "curator": "custom",
+        "fake-metrics-server": "custom",
+        "gatekeeper": "custom",
+        "gatekeeper-policy": "custom",
+        "ipmi-exporter": "custom",
+        "koku-metrics-operator": "community",
+        "logging": "redhat",
+        "nerc-images": "custom",
+        "nfd-operator": "custom",
+        "nfs": "custom",
+        "nvidia-gpu-operator": "custom",
+        "openshift-custom-metrics-autoscaler-controller": "custom",
+        "serverless": "custom",
+        "smart-village-faeeb6c": "custom",
+        "software-application-innovation-lab-sail-projects-fcd6dfa": "custom",
+        "xdmod-reader": "custom"
+      },
+      "cluster_scope_component_families": {
+        "acct-mgt": "custom",
+        "allow-list-crds": "custom",
+        "amq-broker-rhel8-operator": "redhat",
+        "amq-streams-operator": "redhat",
+        "ansible-automation-platform-operator": "redhat",
+        "argocd-skip-dryrun": "custom",
+        "authorino-operator": "redhat",
+        "autopilot": "custom",
+        "clusterissuer-http01": "custom",
+        "consolelinks": "custom",
+        "crunchy-postgres-operator": "custom",
+        "curator": "custom",
+        "elasticsearch-eck-operator": "custom",
+        "feature/custom-routes": "custom",
+        "groups": "custom",
+        "issuers": "custom",
+        "koku-metrics-operator": "community",
+        "machineconfigs/configure-bond0": "custom",
+        "machineconfigs/disable-net-ifnames": "custom",
+        "machineconfigs/udev-rules": "custom",
+        "moc-metrics-collector": "custom",
+        "mongodb-operator": "community",
+        "nagios-monitoring": "custom",
+        "nerc-oauth-keycloak": "custom",
+        "node-feature-discovery": "redhat",
+        "nodenetworkconfigurationpolicies": "custom",
+        "nvidia-gpu-operator": "custom",
+        "object-storage": "custom",
+        "openshift-custom-metrics-autoscaler-operator": "redhat",
+        "openshift-opentelemetry-operator": "redhat",
+        "openshift-pipelines-operator": "redhat",
+        "openshift-serverless-operator": "redhat",
+        "patch-operator": "community",
+        "resourcequotas/ope-course-quota": "custom",
+        "rhoai": "custom",
+        "rhods-operator": "redhat",
+        "rolebindings": "custom",
+        "secretstores": "custom",
+        "servicemesh-operator": "redhat",
+        "solr-helm-repo": "custom",
+        "strimzi-kafka-operator": "community"
+      },
+      "rbac_groups": [
+        [
+          "nerc-ops",
+          "nerc-ops"
+        ]
+      ]
+    },
+    {
+      "cluster": "nerc-ocp-test",
+      "shared_apps": [
+        "cluster-scope"
+      ],
+      "cluster_specific_apps": [
+        "autopilot",
+        "csi-driver-nfs",
+        "dex",
+        "griot-grits",
+        "ipmi-exporter",
+        "logging",
+        "minio",
+        "nfd-operator",
+        "nfs",
+        "nvidia-gpu-operator",
+        "virt"
+      ],
+      "source_paths": {
+        "cluster-scope": "cluster-scope/overlays/nerc-ocp-test",
+        "griot-and-grits-apps": "{{path}}",
+        "dex": "dex/overlays/nerc-ocp-test",
+        "minio": "minio/overlays/nerc-ocp-test"
+      },
+      "baseline_components": [
+        "certificates",
+        "externalsecrets",
+        "feature/odf",
+        "nerc-oauth-github"
+      ],
+      "cluster_scope_components": [
+        "ansible-automation-platform-operator",
+        "argocd-skip-dryrun",
+        "authorino-operator",
+        "autopilot",
+        "cluster-observability-operator",
+        "clusterissuer-http01",
+        "curator",
+        "feature/rhoai",
+        "gatekeeper-operator",
+        "hostpath-provisioner",
+        "issuers",
+        "koku-metrics-operator",
+        "kubernetes-image-puller-operator",
+        "machineconfigs",
+        "minio",
+        "moc-metrics-collector",
+        "mongodb-operator",
+        "nagios-monitoring",
+        "nerc-oauth-htpasswd",
+        "node-feature-discovery",
+        "nodenetworkconfigurationpolicies",
+        "nvidia-gpu-operator",
+        "nvidia-network-operator",
+        "openshift-custom-metrics-autoscaler-operator",
+        "openshift-opentelemetry-operator",
+        "openshift-pipelines-operator",
+        "openshift-serverless-operator",
+        "openshift-sriov-network-operator",
+        "patch-operator",
+        "rbac",
+        "secretstores",
+        "servicemesh-operator",
+        "strimzi-kafka-operator",
+        "virt",
+        "virt-patches"
+      ],
+      "app_families": {
+        "autopilot": "custom",
+        "csi-driver-nfs": "custom",
+        "dex": "custom",
+        "griot-grits": "custom",
+        "ipmi-exporter": "custom",
+        "logging": "redhat",
+        "minio": "custom",
+        "nfd-operator": "custom",
+        "nfs": "custom",
+        "nvidia-gpu-operator": "custom",
+        "virt": "redhat"
+      },
+      "cluster_scope_component_families": {
+        "ansible-automation-platform-operator": "redhat",
+        "argocd-skip-dryrun": "custom",
+        "authorino-operator": "redhat",
+        "autopilot": "custom",
+        "cluster-observability-operator": "redhat",
+        "clusterissuer-http01": "custom",
+        "curator": "custom",
+        "feature/rhoai": "custom",
+        "gatekeeper-operator": "redhat",
+        "hostpath-provisioner": "custom",
+        "issuers": "custom",
+        "koku-metrics-operator": "community",
+        "kubernetes-image-puller-operator": "community",
+        "machineconfigs": "custom",
+        "minio": "custom",
+        "moc-metrics-collector": "custom",
+        "mongodb-operator": "community",
+        "nagios-monitoring": "custom",
+        "nerc-oauth-htpasswd": "custom",
+        "node-feature-discovery": "redhat",
+        "nodenetworkconfigurationpolicies": "custom",
+        "nvidia-gpu-operator": "custom",
+        "nvidia-network-operator": "custom",
+        "openshift-custom-metrics-autoscaler-operator": "redhat",
+        "openshift-opentelemetry-operator": "redhat",
+        "openshift-pipelines-operator": "redhat",
+        "openshift-serverless-operator": "redhat",
+        "openshift-sriov-network-operator": "redhat",
+        "patch-operator": "community",
+        "rbac": "custom",
+        "secretstores": "custom",
+        "servicemesh-operator": "redhat",
+        "strimzi-kafka-operator": "community",
+        "virt": "redhat",
+        "virt-patches": "custom"
+      },
+      "rbac_groups": [
+        [
+          "nerc-ops",
+          "nerc-ops"
+        ]
+      ]
+    }
+  ],
+  "config_overlay_map": {
+    "acct-mgt": [
+      "nerc-ocp-edu",
+      "nerc-ocp-prod"
+    ],
+    "acm": [
+      "nerc-ocp-infra"
+    ],
+    "acm-observability": [
+      "hypershift2",
+      "nerc-ocp-infra"
+    ],
+    "ai-telemetry": [
+      "nerc-ocp-obs"
+    ],
+    "autopilot": [
+      "nerc-ocp-edu",
+      "nerc-ocp-obs",
+      "nerc-ocp-prod",
+      "nerc-ocp-test"
+    ],
+    "cluster-scope": [
+      "albany",
+      "common",
+      "hypershift1",
+      "hypershift2",
+      "nerc-ocp-beta-test",
+      "nerc-ocp-edu",
+      "nerc-ocp-infra",
+      "nerc-ocp-obs",
+      "nerc-ocp-prod",
+      "nerc-ocp-test",
+      "virt"
+    ],
+    "csi-driver-nfs": [
+      "nerc-ocp-prod",
+      "nerc-ocp-test"
+    ],
+    "curator": [
+      "nerc-ocp-prod",
+      "nerc-ocp-test"
+    ],
+    "dex": [
+      "nerc-ocp-infra",
+      "nerc-ocp-obs",
+      "nerc-ocp-test"
+    ],
+    "fake-metrics-server": [
+      "albany",
+      "nerc-ocp-beta-test",
+      "nerc-ocp-edu",
+      "nerc-ocp-infra",
+      "nerc-ocp-obs",
+      "nerc-ocp-prod",
+      "nerc-ocp-test",
+      "rhoai-test"
+    ],
+    "grafana": [
+      "nerc-ocp-infra",
+      "nerc-ocp-obs"
+    ],
+    "hardware-inventory": [
+      "hypershift2"
+    ],
+    "hostpath-provisioner": [
+      "nerc-ocp-infra"
+    ],
+    "keycloak": [
+      "nerc-ocp-obs"
+    ],
+    "koku-metrics-operator": [
+      "nerc-ocp-test"
+    ],
+    "logging": [
+      "nerc-ocp-edu",
+      "nerc-ocp-infra",
+      "nerc-ocp-obs",
+      "nerc-ocp-prod",
+      "nerc-ocp-test"
+    ],
+    "loki": [
+      "nerc-ocp-obs"
+    ],
+    "minio": [
+      "nerc-ocp-obs",
+      "nerc-ocp-test"
+    ],
+    "nfd-operator": [
+      "nerc-ocp-edu",
+      "nerc-ocp-prod",
+      "nerc-ocp-test"
+    ],
+    "nfs": [
+      "nerc-ocp-prod",
+      "nerc-ocp-test"
+    ],
+    "nvidia-gpu-operator": [
+      "nerc-ocp-edu",
+      "nerc-ocp-prod",
+      "nerc-ocp-test"
+    ],
+    "nvidia-network-operator": [
+      "nerc-ocp-test"
+    ],
+    "openshift-custom-metrics-autoscaler-controller": [
+      "nerc-ocp-edu",
+      "nerc-ocp-prod"
+    ],
+    "openshift-gitops": [
+      "nerc-ocp-infra"
+    ],
+    "openshift-sriov-network-operator": [
+      "nerc-ocp-test"
+    ],
+    "opentelemetry": [
+      "nerc-ocp-obs"
+    ],
+    "prom-keycloak-proxy": [
+      "nerc-ocp-obs"
+    ],
+    "serverless": [
+      "nerc-ocp-edu",
+      "nerc-ocp-prod"
+    ],
+    "snmp-exporter": [
+      "nerc-ocp-obs"
+    ],
+    "virt": [
+      "nerc-ocp-test",
+      "virt"
+    ]
+  },
+  "component_namespaces": {
+    "kubevirt-hyperconverged": "openshift-cnv",
+    "opentelemetry-product": "openshift-opentelemetry-operator",
+    "amq-streams": "openshift-operators",
+    "cluster-observability-operator": "openshift-cluster-observability-operator",
+    "grafana-operator": "grafana",
+    "strimzi-kafka-operator": "strimzi-kafka-operator",
+    "patch-operator": "patch-operator",
+    "cluster-logging": "openshift-logging",
+    "rhods-operator": "redhat-ods-operator",
+    "redhat-ods-operator": "redhat-ods-operator",
+    "keycloak-permissions-operator": "keycloak",
+    "rhbk-operator": "keycloak",
+    "amq-broker-rhel8": "openshift-operators",
+    "servicemeshoperator": "openshift-operators",
+    "servicemesh-operator": "openshift-operators",
+    "loki-operator": "openshift-operators-redhat",
+    "elasticsearch-eck-operator": "openshift-operators",
+    "tempo-product": "openshift-tempo-operator",
+    "mongodb-operator": "openshift-operators",
+    "openshift-custom-metrics-autoscaler-operator": "openshift-keda",
+    "red-hat-camel-k": "openshift-operators",
+    "serverless-operator": "openshift-serverless",
+    "ansible-automation-platform-operator": "aap",
+    "multicluster-engine": "multicluster-engine",
+    "multicluster-engine-operator": "multicluster-engine-operator",
+    "authorino-operator": "openshift-operators",
+    "gatekeeper-operator-product": "openshift-operators",
+    "gatekeeper-operator": "openshift-operators",
+    "crunchy-postgres-operator": "openshift-operators",
+    "cluster-monitoring-config": "openshift-config",
+    "nerc-ocp-test": "openshift-config",
+    "nerc-ocp-prod": "openshift-config",
+    "nerc-ocp-edu": "openshift-config",
+    "nerc-ocp-infra": "openshift-config",
+    "letsencrypt-.*-dns01": "openshift-monitoring",
+    "hypershift2": "openshift-monitoring",
+    "subscriptions": "redhat-ods-operator",
+    "lvms": "openshift-storage",
+    "lvmcluster": "openshift-storage",
+    "openshift-distributed-tracing": "openshift-distributed-tracing",
+    "openshift-logging": "openshift-logging",
+    "openshift-operators-redhat": "openshift-operators-redhat",
+    "openshift-keda": "openshift-keda",
+    "openshift-serverless": "openshift-serverless",
+    "openshift-cluster-observability-operator": "openshift-cluster-observability-operator",
+    "openshift-opentelemetry-operator": "openshift-opentelemetry-operator",
+    "keycloak": "keycloak",
+    "grafana": "grafana",
+    "aap": "aap",
+    "openshift-tempo-operator": "openshift-tempo-operator",
+    "acct-mgt": "acct-mgt",
+    "acm": "open-cluster-management",
+    "acm-observability": "open-cluster-management-observability",
+    "amq-broker-rhel8-operator": "openshift-operators",
+    "amq-streams-operator": "openshift-operators",
+    "autopilot": "autopilot",
+    "curator": "curator-system",
+    "external-secrets": "external-secrets-operator",
+    "group-sync-operator": "group-sync-operator",
+    "hostpath-provisioner": "kubevirt-hostpath-provisioner",
+    "koku-metrics-operator": "koku-metrics-operator",
+    "logging": "openshift-logging",
+    "metallb": "metallb-system",
+    "minio": "minio",
+    "moc-metrics-collector": "moc-metrics-collector",
+    "nagios-monitoring": "nagios",
+    "nmstate": "openshift-nmstate",
+    "node-feature-discovery": "node-feature-discovery",
+    "nvidia-gpu-operator": "nvidia-gpu-operator",
+    "nvidia-network-operator": "nvidia-network-operator",
+    "odf": "openshift-storage",
+    "openshift-serverless-operator": "openshift-serverless",
+    "openshift-sriov-network-operator": "openshift-sriov-network-operator",
+    "opentelemetry": "opentelemetry",
+    "postgres": "postgres",
+    "prom-keycloak-proxy": "prom-keycloak-proxy",
+    "snmp-exporter": "snmp-exporter",
+    "solr": "solr",
+    "virt": "openshift-cnv",
+    "zookeeper": "zookeeper"
+  },
+  "shared_baseline_component_families": {
+    "certificates": "custom",
+    "externalsecrets": "custom",
+    "feature/odf": "custom",
+    "nerc-oauth-github": "custom"
+  }
+}

@@ -1,0 +1,21 @@
+{
+	"folders": [
+		{
+			"path": "../../../nerc-ocp-config"
+		},
+		{
+			"path": "../../../nerc-ocp-apps"
+		},
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {
+		"chat.tools.terminal.autoApprove": {
+			"/^cd /home/syockel/GitHub/ocp-topology-tool && python3 -m py_compile src/ocp_topology_tool/config_repo\\.py src/ocp_topology_tool/models\\.py src/ocp_topology_tool/topology\\.py src/ocp_topology_tool/drawio\\.py && echo \"OK\"$/": {
+				"approve": true,
+				"matchCommandLine": true
+			}
+		}
+	}
+}

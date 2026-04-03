@@ -1,0 +1,2 @@
+[console_scripts]
+ocp-topology = ocp_topology_tool.cli:main

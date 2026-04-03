@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "role": "SysAdmin",
+      "type": "privileged",
+      "clusters": [
+        "nerc-ocp-infra",
+        "nerc-ocp-obs",
+        "hypershift2"
+      ]
+    },
+    {
+      "role": "Developer",
+      "type": "privledged",
+      "clusters": [
+        "nerc-ocp-test"
+      ]
+    },
+    {
+      "role": "Student",
+      "type": "non-privileged",
+      "clusters": [
+        "nerc-ocp-edu"
+      ]
+    },
+    {
+      "role": "Researcher",
+      "type": "non-privileged",
+      "clusters": [
+        "nerc-ocp-prod"
+      ]
+    }
+  ]
+}
