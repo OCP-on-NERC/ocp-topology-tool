@@ -197,10 +197,23 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional path to write encryption evidence report JSON",
     )
     parser.add_argument(
-        "--network-report-out",
+        "--operator-network-report-out",
         type=Path,
         default=None,
-        help="Optional path to write network report JSON (exposure + isolation)",
+        help="Optional path to write operator network report JSON (exposure + isolation)",
+    )
+    parser.add_argument(
+        "--network-report-out",
+        type=Path,
+        dest="operator_network_report_out",
+        default=None,
+        help="[DEPRECATED: use --operator-network-report-out] Optional path to write operator network report JSON",
+    )
+    parser.add_argument(
+        "--network-hosts-summary",
+        type=Path,
+        default=Path("data/network-hosts-summary.json"),
+        help="Optional path to network hosts summary JSON (VLAN/subnet/node inventory; default: data/network-hosts-summary.json)",
     )
     parser.add_argument(
         "--external-services-in",
@@ -279,12 +292,12 @@ def main(argv: list[str] | None = None) -> int:
             f"({enc_report['names_with_encryption_evidence']} of {enc_report['total_names']})"
         )
 
-    if args.network_report_out is not None:
-        args.network_report_out.parent.mkdir(parents=True, exist_ok=True)
+    if args.operator_network_report_out is not None:
+        args.operator_network_report_out.parent.mkdir(parents=True, exist_ok=True)
         network_report = build_network_report(summary, args.config_repo.resolve())
-        args.network_report_out.write_text(json.dumps(network_report, indent=2))
+        args.operator_network_report_out.write_text(json.dumps(network_report, indent=2))
         print(
-            f"Wrote network report to {args.network_report_out} "
+            f"Wrote operator network report to {args.operator_network_report_out} "
             f"({network_report['total_names']} names)"
         )
 
@@ -303,6 +316,9 @@ def main(argv: list[str] | None = None) -> int:
         user_access_profiles = None
         if args.user_access_profiles_in is not None:
             user_access_profiles = json.loads(args.user_access_profiles_in.read_text())
+        network_hosts_summary = None
+        if args.network_hosts_summary is not None and args.network_hosts_summary.exists():
+            network_hosts_summary = json.loads(args.network_hosts_summary.read_text())
         drawio_out_path.write_text(
             build_drawio_xml(
                 summary,
@@ -312,6 +328,7 @@ def main(argv: list[str] | None = None) -> int:
                 encryption_mechanisms=enc_map,
                 external_services=external_services,
                 user_access_profiles=user_access_profiles,
+                network_hosts_summary=network_hosts_summary,
             )
         )
         print(f"Wrote draw.io diagram to {drawio_out_path}")

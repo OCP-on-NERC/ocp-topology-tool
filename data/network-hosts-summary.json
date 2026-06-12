@@ -1,0 +1,123 @@
+{
+  "vlans": [
+    {
+      "vlan_id": 2170,
+      "subnets": ["10.30.0.0/24"],
+      "gateway": "10.30.0.1",
+      "mtu": 1500,
+      "clusters": {
+        "nerc-ocp-infra": ["ctl-0", "ctl-1", "ctl-2"],
+        "nerc-ocp-prod": ["ctl-0", "ctl-1", "ctl-2"],
+        "nerc-ocp-test": ["ctl-0", "ctl-1", "ctl-2", "wrk-0", "wrk-1", "wrk-2", "wrk-3", "wrk-4", "wrk-5", "wrk-6", "wrk-7", "wrk-8", "wrk-9", "wrk-10"],
+        "nerc-ocp-obs": ["ctl-0", "ctl-1", "ctl-2"]
+      },
+      "notes": "OBM/BMC network for all clusters"
+    },
+    {
+      "vlan_id": 2172,
+      "subnets": ["10.30.6.0/23"],
+      "gateway": "10.30.6.1",
+      "mtu": 1500,
+      "clusters": {
+        "nerc-ocp-prod": ["ctl-0", "ctl-1", "ctl-2", "wrk-0", "wrk-1", "wrk-2", "wrk-3", "wrk-4", "wrk-5", "wrk-6", "wrk-7", "wrk-8", "wrk-9", "wrk-10", "wrk-11", "wrk-12", "wrk-13", "wrk-14", "wrk-15", "wrk-16", "wrk-17", "wrk-18", "wrk-19", "wrk-20", "wrk-21", "wrk-22", "wrk-23", "wrk-24", "wrk-25", "wrk-26", "wrk-27", "wrk-28", "wrk-29", "wrk-30", "wrk-31", "wrk-32", "wrk-33", "wrk-34", "wrk-35", "wrk-36", "wrk-37", "wrk-38", "wrk-39", "wrk-40", "wrk-41", "wrk-42", "wrk-43", "wrk-44", "wrk-45", "wrk-46", "wrk-47", "wrk-51", "wrk-52", "wrk-53", "wrk-54", "wrk-55", "wrk-56", "wrk-57", "wrk-58", "wrk-59", "wrk-60", "wrk-61", "wrk-62", "wrk-63", "wrk-70", "wrk-71", "wrk-80", "wrk-81", "wrk-82", "wrk-85", "wrk-86", "wrk-87", "wrk-88", "wrk-89", "wrk-91", "wrk-92", "wrk-93", "wrk-94", "wrk-95", "wrk-96", "wrk-97", "wrk-98", "wrk-99", "wrk-101", "wrk-102", "wrk-103", "wrk-104", "wrk-105", "wrk-106", "wrk-107", "wrk-108", "wrk-109", "wrk-110", "wrk-111", "wrk-112", "wrk-113", "wrk-114", "wrk-115", "wrk-116", "wrk-117", "wrk-118", "wrk-119", "wrk-120", "wrk-121", "wrk-122", "wrk-123", "wrk-124", "wrk-125", "wrk-126", "wrk-127", "wrk-128"]
+      },
+      "notes": "nerc-ocp-prod admin/node network"
+    },
+    {
+      "vlan_id": 2173,
+      "subnets": ["10.30.10.0/23"],
+      "gateway": "10.30.10.1",
+      "mtu": 9000,
+      "clusters": {
+        "nerc-ocp-prod": ["ctl-0", "ctl-1", "ctl-2", "wrk-0", "wrk-1", "wrk-2", "wrk-3", "wrk-4", "wrk-5", "wrk-6", "wrk-7", "wrk-8", "wrk-9", "wrk-10", "wrk-11", "wrk-12", "wrk-13", "wrk-14", "wrk-15", "wrk-16", "wrk-17", "wrk-18", "wrk-19", "wrk-20", "wrk-21", "wrk-22", "wrk-23", "wrk-24", "wrk-25", "wrk-26", "wrk-27", "wrk-28", "wrk-29", "wrk-30", "wrk-31", "wrk-32", "wrk-33", "wrk-34", "wrk-35", "wrk-36", "wrk-37", "wrk-38", "wrk-39", "wrk-40", "wrk-41", "wrk-42", "wrk-43", "wrk-44", "wrk-45", "wrk-46", "wrk-47", "wrk-51", "wrk-52", "wrk-53", "wrk-54", "wrk-55", "wrk-56", "wrk-57", "wrk-58", "wrk-59", "wrk-60", "wrk-61", "wrk-62", "wrk-63", "wrk-70", "wrk-71", "wrk-80", "wrk-81", "wrk-82", "wrk-85", "wrk-86", "wrk-87", "wrk-88", "wrk-89", "wrk-91", "wrk-92", "wrk-93", "wrk-94", "wrk-95", "wrk-96", "wrk-97", "wrk-98", "wrk-99", "wrk-101", "wrk-102", "wrk-103", "wrk-104", "wrk-105", "wrk-106", "wrk-107", "wrk-108", "wrk-109", "wrk-110", "wrk-111", "wrk-112", "wrk-113", "wrk-114", "wrk-115", "wrk-116", "wrk-117", "wrk-118", "wrk-119", "wrk-120", "wrk-121", "wrk-122", "wrk-123", "wrk-124", "wrk-125", "wrk-126", "wrk-127", "wrk-128"]
+      },
+      "infrastructure": {
+        "weka": ["weka-0", "weka-1", "weka-2", "weka-3", "weka-4", "weka-5", "weka-rgw-0", "weka-rgw-1", "weka-rgw-2", "weka-rgw-3", "weka-rgw-4"]
+      },
+      "notes": "nerc-ocp-prod storage + Weka storage cluster (MTU 9000)"
+    },
+    {
+      "vlan_id": 2174,
+      "subnets": ["10.30.8.0/24"],
+      "gateway": "10.30.8.1",
+      "mtu": 1500,
+      "clusters": {
+        "nerc-ocp-test": ["ctl-0", "ctl-1", "ctl-2", "wrk-0", "wrk-1", "wrk-2", "wrk-3", "wrk-4", "wrk-5", "wrk-6", "wrk-7", "wrk-8", "wrk-9", "wrk-10"],
+        "hypershift": ["wrk-72", "wrk-73", "wrk-74", "wrk-75", "wrk-76", "wrk-77", "wrk-78", "wrk-79", "wrk-83", "wrk-84"]
+      },
+      "notes": "nerc-ocp-test admin + hypershift workers"
+    },
+    {
+      "vlan_id": 2175,
+      "subnets": ["10.30.12.0/24"],
+      "gateway": "10.30.12.1",
+      "mtu": 9000,
+      "clusters": {
+        "nerc-ocp-test": ["ctl-0", "ctl-1", "ctl-2", "wrk-0", "wrk-1", "wrk-2", "wrk-3", "wrk-4", "wrk-5", "wrk-6", "wrk-7", "wrk-8", "wrk-9", "wrk-10"],
+        "hypershift": ["wrk-72", "wrk-73", "wrk-74", "wrk-75", "wrk-76", "wrk-77", "wrk-78", "wrk-79", "wrk-83", "wrk-84"]
+      },
+      "notes": "nerc-ocp-test storage (MTU 9000)"
+    },
+    {
+      "vlan_id": 2176,
+      "subnets": ["10.30.9.0/24"],
+      "gateway": "10.30.9.1",
+      "mtu": 1500,
+      "clusters": {
+        "nerc-ocp-infra": ["ctl-0", "ctl-1", "ctl-2", "wrk-0", "wrk-1", "wrk-2"],
+        "nerc-ocp-obs": ["ctl-0", "ctl-1", "ctl-2", "wrk-0", "wrk-1", "wrk-2"]
+      },
+      "notes": "nerc-ocp-infra + nerc-ocp-obs admin network"
+    },
+    {
+      "vlan_id": 2177,
+      "subnets": ["10.30.13.0/24"],
+      "gateway": "10.30.13.1",
+      "mtu": 9000,
+      "clusters": {
+        "nerc-ocp-infra": ["ctl-0", "ctl-1", "ctl-2", "wrk-0", "wrk-1", "wrk-2"],
+        "nerc-ocp-obs": ["ctl-0", "ctl-1", "ctl-2", "wrk-0", "wrk-1", "wrk-2"]
+      },
+      "notes": "nerc-ocp-infra + nerc-ocp-obs storage (MTU 9000)"
+    },
+    {
+      "vlan_id": 2180,
+      "subnets": ["199.94.61.0/24"],
+      "gateway": "199.94.61.1",
+      "mtu": 1500,
+      "clusters": {
+        "nerc-ocp-prod": ["ctl-0", "ctl-1", "ctl-2", "wrk-10", "wrk-13", "wrk-14", "wrk-16", "wrk-20", "wrk-21", "wrk-23", "wrk-24", "wrk-26"]
+      },
+      "notes": "nerc-ocp-prod public network (DNS/gateway disabled)"
+    }
+  ],
+  "infrastructure": {
+    "weka_storage": {
+      "nodes": ["weka-0", "weka-1", "weka-2", "weka-3", "weka-4", "weka-5"],
+      "gateways": ["weka-rgw-0", "weka-rgw-1", "weka-rgw-2", "weka-rgw-3", "weka-rgw-4"],
+      "vlans": [2173, 2173],
+      "subnets": ["10.30.10.0/23", "10.30.11.0/24"],
+      "notes": "Shared storage cluster, dual-homed to prod storage VLANs"
+    },
+    "openstack_clusters": {
+      "nerc_shift_0": {
+        "nodes": ["os-ctl-0", "os-ctl-1", "os-ctl-2"],
+        "vlans": [2145],
+        "subnets": ["10.255.0.0/24"],
+        "notes": "Legacy OpenStack deployment"
+      },
+      "nerc_shift_1": {
+        "nodes": ["os-ctl-1", "os-ctl-1", "os-ctl-2"],
+        "vlans": [2145],
+        "subnets": ["10.255.0.0/24"],
+        "notes": "Legacy OpenStack deployment"
+      }
+    },
+    "admin_servers": {
+      "nodes": ["nerc-admin02", "nerc-admin03", "nerc-hyp009"],
+      "vlans": [2145],
+      "subnets": ["10.255.0.0/24"],
+      "notes": "Admin/bootstrap infrastructure"
+    }
+  }
+}

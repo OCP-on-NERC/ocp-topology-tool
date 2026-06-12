@@ -24,12 +24,21 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any, Callable
 
-from ocp_topology_tool.models import TopologySummary
+from ocp_topology_tool.models import ClusterTopology, TopologySummary
 
 
 LEFT_COLUMN = {"nerc-ocp-infra", "nerc-ocp-obs", "nerc-ocp-test"}
 LEFT_CLUSTER_ORDER = ["nerc-ocp-infra", "nerc-ocp-obs", "nerc-ocp-test"]
-RIGHT_CLUSTER_ORDER = ["nerc-shift-0", "nerc-shift-1", "hypershift2", "nerc-ocp-prod", "nerc-ocp-edu"]
+RIGHT_CLUSTER_ORDER = [
+    "nerc-shift-0",
+    "nerc-shift-1",
+    "hypershift2",
+    "local",
+    "openstack",
+    "weka",
+    "nerc-ocp-prod",
+    "nerc-ocp-edu",
+]
 CLUSTER_COLORS = {
     "Shared Baseline": ("#e3f2fd", "#1565c0"),
     "nerc-ocp-infra": ("#e8f4f8", "#0077aa"),
@@ -39,6 +48,8 @@ CLUSTER_COLORS = {
     "nerc-ocp-edu": ("#fce4ec", "#c2185b"),
     "nerc-shift-0": ("#eceff1", "#607d8b"),
     "nerc-shift-1": ("#e0e0e0", "#616161"),
+    "openstack": ("#e1f5fe", "#0277bd"),
+    "weka": ("#fff8e1", "#ef6c00"),
 }
 
 ITEM_HEIGHT = 34
@@ -502,11 +513,100 @@ def _item_label(name: str, version: str = "", mechanisms: list[str] | None = Non
     return f"{title}<br><i><font color='#aaaaaa'>{ver_escaped}</font></i>"
 
 
-def _cluster_label(cluster_name: str, rbac_groups: list[list[str]]) -> str:
-    """Swimlane header: cluster name + grey italic RBAC group list below."""
+def _compress_node_ranges(nodes: list[str]) -> str:
+    """Compress a list of node names into range notation (e.g., ['ctl-0', 'ctl-1', 'ctl-2'] -> 'ctl[0-2]')."""
+    if not nodes:
+        return ""
+    
+    # Group nodes by prefix (e.g., 'ctl-0', 'ctl-1' -> prefix='ctl', indices=[0, 1])
+    from collections import defaultdict
+    import re
+    
+    prefix_groups: dict[str, list[int]] = defaultdict(list)
+    
+    for node in sorted(nodes):
+        # Try to extract prefix and numeric suffix: e.g., 'ctl-0' -> ('ctl-', 0) or 'wrk-10' -> ('wrk-', 10)
+        match = re.match(r"^([a-z-]+?)(\d+)$", node)
+        if match:
+            prefix = match.group(1)
+            idx = int(match.group(2))
+            prefix_groups[prefix].append(idx)
+        else:
+            # No numeric suffix, just add as-is
+            prefix_groups[node].append(-1)
+    
+    result_parts: list[str] = []
+    for prefix in sorted(prefix_groups.keys()):
+        indices = sorted(set(prefix_groups[prefix]))
+        if indices == [-1]:
+            # No numeric suffix
+            result_parts.append(prefix.rstrip('-'))
+        else:
+            # Compress consecutive ranges
+            ranges: list[str] = []
+            i = 0
+            while i < len(indices):
+                start = indices[i]
+                end = start
+                while i + 1 < len(indices) and indices[i + 1] == end + 1:
+                    i += 1
+                    end = indices[i]
+                if start == end:
+                    ranges.append(str(start))
+                else:
+                    ranges.append(f"{start}-{end}")
+                i += 1
+            result_parts.append(f"{prefix}[{','.join(ranges)}]")
+    
+    return ", ".join(result_parts)
+
+
+def _get_cluster_nodes(cluster_name: str, network_hosts_summary: dict[str, Any] | None) -> list[str]:
+    """Extract nodes for a given cluster from network_hosts_summary."""
+    if not network_hosts_summary:
+        return []
+
+    infrastructure = network_hosts_summary.get("infrastructure", {})
+    if cluster_name == "weka":
+        weka_storage = infrastructure.get("weka_storage", {}) if isinstance(infrastructure, dict) else {}
+        nodes = list(weka_storage.get("nodes", [])) + list(weka_storage.get("gateways", []))
+        return sorted(set(nodes))
+    if cluster_name == "openstack":
+        openstack_clusters = infrastructure.get("openstack_clusters", {}) if isinstance(infrastructure, dict) else {}
+        nodes: set[str] = set()
+        if isinstance(openstack_clusters, dict):
+            for cluster_info in openstack_clusters.values():
+                if isinstance(cluster_info, dict):
+                    nodes.update(cluster_info.get("nodes", []))
+        return sorted(nodes)
+    if "vlans" not in network_hosts_summary:
+        return []
+    
+    nodes: set[str] = set()
+    for vlan_info in network_hosts_summary.get("vlans", []):
+        if "clusters" in vlan_info and cluster_name in vlan_info["clusters"]:
+            nodes.update(vlan_info["clusters"][cluster_name])
+    
+    return sorted(nodes)
+
+
+def _cluster_label(cluster_name: str, rbac_groups: list[list[str]], nodes: list[str] | None = None) -> str:
+    """Swimlane header: cluster name + nodes (if provided) | RBAC group list below."""
     escaped = _escape(cluster_name)
+    header = f"<font color='#ffffff'>{escaped}"
+    
+    # Add nodes after cluster name if provided
+    if nodes:
+        nodes_str = _compress_node_ranges(nodes)
+        if nodes_str:
+            nodes_escaped = _escape(nodes_str)
+            header += f" | <span style='font-size:11px;font-weight:normal;color:#ffffff;'>{nodes_escaped}</span>"
+    
+    header += "</font>"
+    
     if not rbac_groups:
-        return f"<font color='#ffffff'>{escaped}</font>"
+        return header
+    
     # Deduplicate groups, show group name; role in parens if not the same text
     seen: set[str] = set()
     parts: list[str] = []
@@ -521,11 +621,99 @@ def _cluster_label(cluster_name: str, rbac_groups: list[list[str]]) -> str:
         parts.append(label)
     groups_line = ", ".join(parts)
     return (
-        f"<font color='#ffffff'>{escaped}</font><br>"
+        f"{header}<br>"
         f"<font color='#000000' style='font-size:10px;'>"
         f"<b>Access Groups:</b> <i>{groups_line}</i>"
         f"</font>"
     )
+
+
+def _cluster_network_details(cluster_name: str, network_hosts_summary: dict[str, Any] | None) -> tuple[str, str]:
+    """Return VLAN/subnet strings for a cluster or synthetic infrastructure cluster."""
+    if not network_hosts_summary:
+        return "vlan ?", "?"
+
+    for vlan_info in network_hosts_summary.get("vlans", []):
+        if not isinstance(vlan_info, dict):
+            continue
+        clusters = vlan_info.get("clusters", {})
+        if isinstance(clusters, dict) and cluster_name in clusters:
+            vlan_str = f"vlan {vlan_info.get('vlan_id', '?')}"
+            subnets = vlan_info.get("subnets", [])
+            subnet_str = subnets[0] if subnets else "?"
+            return vlan_str, subnet_str
+        infrastructure = vlan_info.get("infrastructure", {})
+        if cluster_name == "weka" and isinstance(infrastructure, dict) and infrastructure.get("weka"):
+            vlan_str = f"vlan {vlan_info.get('vlan_id', '?')}"
+            subnets = vlan_info.get("subnets", [])
+            subnet_str = subnets[0] if subnets else "?"
+            return vlan_str, subnet_str
+
+    infrastructure = network_hosts_summary.get("infrastructure", {})
+    if not isinstance(infrastructure, dict):
+        return "vlan ?", "?"
+
+    if cluster_name == "weka":
+        weka_storage = infrastructure.get("weka_storage", {})
+        if isinstance(weka_storage, dict):
+            vlans = weka_storage.get("vlans", [])
+            subnets = weka_storage.get("subnets", [])
+            vlan_str = f"vlan {vlans[0]}" if vlans else "vlan ?"
+            subnet_str = subnets[0] if subnets else "?"
+            return vlan_str, subnet_str
+
+    if cluster_name == "openstack":
+        openstack_clusters = infrastructure.get("openstack_clusters", {})
+        if isinstance(openstack_clusters, dict) and openstack_clusters:
+            first_cluster = next(iter(openstack_clusters.values()))
+            if isinstance(first_cluster, dict):
+                vlans = first_cluster.get("vlans", [])
+                subnets = first_cluster.get("subnets", [])
+                vlan_str = f"vlan {vlans[0]}" if vlans else "vlan ?"
+                subnet_str = subnets[0] if subnets else "?"
+                return vlan_str, subnet_str
+
+    return "vlan ?", "?"
+
+
+def _build_infrastructure_clusters(network_hosts_summary: dict[str, Any] | None) -> list[ClusterTopology]:
+    """Build synthetic swimlanes for infrastructure systems outside the GitOps topology."""
+    if not network_hosts_summary:
+        return []
+    infrastructure = network_hosts_summary.get("infrastructure", {})
+    if not isinstance(infrastructure, dict):
+        return []
+
+    clusters: list[ClusterTopology] = []
+
+    openstack_clusters = infrastructure.get("openstack_clusters", {})
+    if isinstance(openstack_clusters, dict) and openstack_clusters:
+        openstack_apps = sorted(name.replace("_", "-") for name in openstack_clusters)
+        clusters.append(
+            ClusterTopology(
+                cluster="openstack",
+                cluster_specific_apps=openstack_apps,
+                app_families={app: "custom" for app in openstack_apps},
+            )
+        )
+
+    weka_storage = infrastructure.get("weka_storage", {})
+    if isinstance(weka_storage, dict):
+        weka_apps: list[str] = []
+        if weka_storage.get("nodes"):
+            weka_apps.append("storage-nodes")
+        if weka_storage.get("gateways"):
+            weka_apps.append("rgw-gateways")
+        if weka_apps:
+            clusters.append(
+                ClusterTopology(
+                    cluster="weka",
+                    cluster_specific_apps=weka_apps,
+                    app_families={app: "custom" for app in weka_apps},
+                )
+            )
+
+    return clusters
 
 
 def _infer_group(name: str) -> str:
@@ -917,6 +1105,7 @@ def build_drawio_xml(
     encryption_mechanisms: dict[str, list[str]] | None = None,
     external_services: dict[str, Any] | None = None,
     user_access_profiles: dict[str, Any] | None = None,
+    network_hosts_summary: dict[str, Any] | None = None,
 ) -> str:
     _ver: dict[str, str] = version_index or {}
     _enc: dict[str, list[str]] = encryption_mechanisms or {}
@@ -1006,11 +1195,12 @@ def build_drawio_xml(
         route_target_ids: list[str],
         flow_stroke: str,
         cluster_fill: str = "#ffffff",
+        network_hosts_summary: dict[str, Any] | None = None,
     ) -> str | None:
         if not route_target_ids:
             return None
 
-        ir_w, ir_h = 72, 52
+        ir_w, ir_h = 64, 56  # Increased height for two-line diamond
         ir_overlap = ir_w // 2
         role, user_type = _user_profile_for_cluster(cluster_name)
         pending_user_boxes.append((cluster_name, role, user_type, cluster_fill, flow_stroke))
@@ -1023,13 +1213,29 @@ def build_drawio_xml(
 
         ir_y = max(4, cluster_y)
 
+        # Lookup VLAN + subnet from network_hosts_summary
+        vlan_str = "vlan ?"
+        subnet_str = "?"
+        if network_hosts_summary and "vlans" in network_hosts_summary:
+            for vlan_info in network_hosts_summary["vlans"]:
+                if "clusters" in vlan_info and cluster_name in vlan_info["clusters"]:
+                    vlan_str = f"vlan {vlan_info['vlan_id']}"
+                    subnets = vlan_info.get("subnets", [])
+                    if subnets:
+                        subnet_str = subnets[0]
+                    break
+
         gateway_id = next_id()
         _add_vertex(
             root_elem,
             gateway_id,
             "1",
-            f"<font color='{flow_stroke}'>&#128246;</font><div><b>Internal<br>Route</b></div>",
-            f"rounded=1;whiteSpace=wrap;html=1;fillColor={cluster_fill};strokeColor={flow_stroke};fontSize=10;align=center;",
+            (
+                "<div style='font-size:9px;font-weight:bold;line-height:1.2;'>"
+                f"{html.escape(vlan_str)}<br>{html.escape(subnet_str)}"
+                "</div>"
+            ),
+            f"rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fillColor={cluster_fill};strokeColor={flow_stroke};fontSize=9;align=center;verticalAlign=middle;",
             ir_x,
             ir_y,
             ir_w,
@@ -1271,6 +1477,7 @@ def build_drawio_xml(
         baseline_route_targets,
         stroke,
         cluster_fill=fill,
+        network_hosts_summary=network_hosts_summary,
     )
     if gateway_id is not None:
         node_refs[f"gateway:{baseline_name}"] = gateway_id
@@ -1280,6 +1487,8 @@ def build_drawio_xml(
     # ── Per-cluster swimlanes ────────────────────────────────────────────────
     prod_bottom_y: int | None = None
     cluster_by_name = {cluster.cluster: cluster for cluster in summary.clusters}
+    for infra_cluster in _build_infrastructure_clusters(network_hosts_summary):
+        cluster_by_name.setdefault(infra_cluster.cluster, infra_cluster)
     ordered_cluster_names: list[str] = []
     for name in LEFT_CLUSTER_ORDER + RIGHT_CLUSTER_ORDER:
         if name in cluster_by_name and name not in ordered_cluster_names:
@@ -1313,6 +1522,8 @@ def build_drawio_xml(
             left_y += height + cluster_gap
         elif cluster_w == COMPACT_CLUSTER_WIDTH:
             if right_compact_col == 0:
+                right_compact_row_y = max(right_compact_row_y, right_y)
+            if right_compact_col == 0:
                 x = right_compact_x[0]
                 y = right_compact_row_y
                 right_compact_row_height = height
@@ -1331,11 +1542,12 @@ def build_drawio_xml(
             right_y += height + cluster_gap
 
         cluster_id = next_id()
+        cluster_nodes = _get_cluster_nodes(cluster.cluster, network_hosts_summary)
         _add_vertex(
             root_elem,
             cluster_id,
             "1",
-            _cluster_label(cluster.cluster, cluster.rbac_groups),
+            _cluster_label(cluster.cluster, cluster.rbac_groups, cluster_nodes),
             f"swimlane;fontStyle=1;fontSize=16;html=1;fillColor={stroke};strokeColor={stroke};laneColor={stroke};startSize=52;swimlaneFillColor=light-dark({fill}, #121212);",
             x,
             y,
@@ -1405,6 +1617,7 @@ def build_drawio_xml(
             route_targets,
             stroke,
             cluster_fill=fill,
+            network_hosts_summary=network_hosts_summary,
         )
         if gateway_id is not None:
             node_refs[f"gateway:{cluster.cluster}"] = gateway_id
@@ -1544,7 +1757,16 @@ def build_drawio_xml(
     # Render Internal Route → Firewall dashed edges
     firewall_id_ref = node_refs.get("firewall")
     if firewall_id_ref:
-        for ir_id, ir_stroke in firewall_overlay_edges:
+        # Spread firewall connections down both side edges so they do not stack
+        # into the same orthogonal route before reaching the firewall.
+        num_edges = len(firewall_overlay_edges)
+        for idx, (ir_id, ir_stroke) in enumerate(firewall_overlay_edges):
+            # Alternate left/right side entry and distribute vertically from near
+            # the top to near the bottom so each edge has its own visible landing.
+            entry_x = 0.0 if idx % 2 == 0 else 1.0
+            side_index = idx // 2
+            side_count = max((num_edges + 1) // 2, 1)
+            entry_y = 0.20 + (side_index / max(side_count - 1, 1)) * 0.60 if side_count > 1 else 0.50
             _add_edge(
                 root_elem,
                 next_id(),
@@ -1557,7 +1779,7 @@ def build_drawio_xml(
                     "strokeWidth=1.5;"
                     "dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;"
                     "exitX=0.5;exitY=1;exitPerimeter=1;"
-                    "entryX=0.5;entryY=1;entryPerimeter=1;"
+                    f"entryX={entry_x};entryY={entry_y};entryPerimeter=1;"
                 ),
             )
 

@@ -1,4 +1,7 @@
-# network_report.py — scans the config repo for network exposure and isolation evidence.
+# network_report.py — scans the config repo for OPERATOR network exposure and isolation evidence.
+#
+# NOTE: This report is about OPERATOR/SERVICE network exposure, not infrastructure networking.
+# For infrastructure VLAN/subnet info, see data/network-hosts-summary.json.
 #
 # Searches every YAML file in the config repo for two Kubernetes resource kinds:
 #   Route          — indicates external network exposure
